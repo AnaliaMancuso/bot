@@ -5,7 +5,7 @@ const NOTIFICATION_EMAIL = 'aa548py2@gmail.com'
 const CC_EMAIL = 'analiamancuso+bot@icloud.com'
 const FORM_SUBMIT_URL = `https://formsubmit.co/ajax/${NOTIFICATION_EMAIL}`
 
-type Mode = 'Frío' | 'Calor' | 'Ventilación' | 'Dry'
+type Mode = 'Frío' | 'Calor' | 'Ventilación' | 'Apagar'
 
 const app = document.querySelector<HTMLDivElement>('#app')!
 
@@ -99,10 +99,15 @@ function modeStep() {
     { label: 'Frío', icon: '❄', value: 'Frío' },
     { label: 'Calor', icon: '☀', value: 'Calor' },
     { label: 'Ventilación', icon: '≋', value: 'Ventilación' },
-    { label: 'Dry', icon: '◌', value: 'Dry' },
+    { label: 'Apagar', icon: '⏻', value: 'Apagar' },
   ], (value) => {
     state.mode = value as Mode
     userMessage(value)
+    if (state.mode === 'Apagar') {
+      botMessage('Revisemos tu configuración antes de confirmar.')
+      confirmationStep()
+      return
+    }
     botMessage('¿Qué temperatura preferís?')
     temperatureStep()
   })
@@ -134,9 +139,9 @@ function temperatureStep() {
 
 function confirmationStep() {
   composer.innerHTML = `
-    <div class="summary">
+    <div class="summary" style="grid-template-columns: repeat(${state.mode === 'Apagar' ? 1 : 2}, 1fr)">
       <div><span>Modo</span><strong>${state.mode}</strong></div>
-      <div><span>Temperatura</span><strong>${state.temperature} °C</strong></div>
+      ${state.mode === 'Apagar' ? '' : `<div><span>Temperatura</span><strong>${state.temperature} °C</strong></div>`}
     </div>
     <button id="confirm-config" class="whatsapp" type="button"><span aria-hidden="true">✓</span> Confirmar</button>
   `
@@ -149,7 +154,7 @@ function confirmationStep() {
 
     const payload = {
       Modo: state.mode,
-      'Temperatura': `${state.temperature} °C`,
+      ...(state.mode === 'Apagar' ? {} : { 'Temperatura': `${state.temperature} °C` }),
       _subject: 'Nueva configuración de aire',
       _cc: CC_EMAIL,
       _captcha: 'false',
