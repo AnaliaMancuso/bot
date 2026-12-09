@@ -1,18 +1,16 @@
 import './style.css'
 
 const VALID_PIN = '2241'
-const NOTIFICATION_EMAIL = 'analiamancuso@live.com'
-const CC_EMAIL = 'kbalaguer@gmail.com'
+const NOTIFICATION_EMAIL = 'aa548py2@gmail.com'
+const CC_EMAIL = 'analiamancuso+bot@icloud.com'
 const FORM_SUBMIT_URL = `https://formsubmit.co/ajax/${NOTIFICATION_EMAIL}`
 
 type Mode = 'Frío' | 'Calor' | 'Ventilación' | 'Dry'
-type Intensity = 'Baja' | 'Moderada' | 'Alta'
 
 const app = document.querySelector<HTMLDivElement>('#app')!
 
 const state: {
   mode?: Mode
-  intensity?: Intensity
   temperature: number
 } = { temperature: 22 }
 
@@ -105,19 +103,6 @@ function modeStep() {
   ], (value) => {
     state.mode = value as Mode
     userMessage(value)
-    botMessage('Ahora indicame la intensidad del viento.')
-    intensityStep()
-  })
-}
-
-function intensityStep() {
-  optionButtons([
-    { label: 'Baja', icon: '·', value: 'Baja' },
-    { label: 'Moderada', icon: '≋', value: 'Moderada' },
-    { label: 'Alta', icon: '≋≋', value: 'Alta' },
-  ], (value) => {
-    state.intensity = value as Intensity
-    userMessage(value)
     botMessage('¿Qué temperatura preferís?')
     temperatureStep()
   })
@@ -151,7 +136,6 @@ function confirmationStep() {
   composer.innerHTML = `
     <div class="summary">
       <div><span>Modo</span><strong>${state.mode}</strong></div>
-      <div><span>Viento</span><strong>${state.intensity}</strong></div>
       <div><span>Temperatura</span><strong>${state.temperature} °C</strong></div>
     </div>
     <button id="confirm-config" class="whatsapp" type="button"><span aria-hidden="true">✓</span> Confirmar</button>
@@ -165,7 +149,6 @@ function confirmationStep() {
 
     const payload = {
       Modo: state.mode,
-      'Intensidad del viento': state.intensity,
       'Temperatura': `${state.temperature} °C`,
       _subject: 'Nueva configuración de aire',
       _cc: CC_EMAIL,
