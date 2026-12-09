@@ -1,8 +1,8 @@
 import './style.css'
 
 const VALID_PIN = '2241'
-const WHATSAPP_NUMBER = '+5491166870711'
-const WHATSAPP_LINK_NUMBER = WHATSAPP_NUMBER.replace(/\D/g, '')
+const NOTIFICATION_EMAIL = 'analiamancuso@live.com'
+const FORM_SUBMIT_URL = `https://formsubmit.co/ajax/${NOTIFICATION_EMAIL}`
 
 type Mode = 'Frío' | 'Calor' | 'Ventilación' | 'Dry'
 type Intensity = 'Baja' | 'Moderada' | 'Alta'
@@ -163,20 +163,46 @@ function confirmationStep() {
       <div><span>Viento</span><strong>${state.intensity}</strong></div>
       <div><span>Temperatura</span><strong>${state.temperature} °C</strong></div>
     </div>
-    <button id="send-whatsapp" class="whatsapp" type="button"><span aria-hidden="true">✓</span> Confirmar</button>
+    <button id="confirm-config" class="whatsapp" type="button"><span aria-hidden="true">✓</span> Confirmar</button>
   `
 
-  document.querySelector<HTMLButtonElement>('#send-whatsapp')!.addEventListener('click', () => {
-    const text = [
-      'Hola, quiero confirmar esta configuración:',
-      `Nombre: ${state.name}`,
-      `Modo: ${state.mode}`,
-      `Intensidad del viento: ${state.intensity}`,
-      `Temperatura: ${state.temperature} °C`,
-    ].join('\n')
+  const confirmButton = document.querySelector<HTMLButtonElement>('#confirm-config')!
+  confirmButton.addEventListener('click', async () => {
+    confirmButton.disabled = true
+    confirmButton.setAttribute('aria-busy', 'true')
+    confirmButton.textContent = 'Confirmando…'
 
-    userMessage('Configuración confirmada')
-    botMessage('¡Listo! Tu configuración quedó confirmada.')
-    window.open(`https://wa.me/${WHATSAPP_LINK_NUMBER}?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer')
+    const payload = {
+      Nombre: state.name,
+      Modo: state.mode,
+      'Intensidad del viento': state.intensity,
+      'Temperatura': `${state.temperature} °C`,
+      _subject: `Nueva configuración de aire — ${state.name}`,
+      _captcha: 'false',
+      _template: 'table',
+      _honey: '',
+    }
+
+    try {
+      const response = await fetch(FORM_SUBMIT_URL, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify(payload),
+      })
+
+      if (!response.ok) throw new Error('El servicio no pudo enviar la configuración.')
+
+      userMessage('Configuración confirmada')
+      botMessage('¡Listo! Tu configuración fue enviada correctamente.')
+      composer.innerHTML = '<button class="whatsapp" type="button" disabled>Configuración enviada ✓</button>'
+    } catch (_error) {
+      confirmButton.disabled = false
+      confirmButton.removeAttribute('aria-busy')
+      confirmButton.innerHTML = '<span aria-hidden="true">✓</span> Confirmar'
+      botMessage('No pude enviar la configuración. Revisá tu conexión e intentá nuevamente.')
+    }
   })
 }

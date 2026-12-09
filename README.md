@@ -1,11 +1,12 @@
 # Clima Bot
 
-Mini aplicación móvil para configurar un aire acondicionado y enviar la selección por WhatsApp.
+Mini aplicación móvil para configurar un aire acondicionado y enviar la selección por email.
 
 ## Configuración
 
 - PIN válido: `2241`
-- WhatsApp destino: `+5491166870711`
+- Email destinatario: `analiamancuso@live.com`
+- Servicio de entrega: `FormSubmit`
 - Opciones: Frío, Calor, Ventilación y Dry
 - Intensidad: Baja, Moderada y Alta
 - Temperatura: 20–24 °C
