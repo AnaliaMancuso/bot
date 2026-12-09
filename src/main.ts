@@ -10,11 +10,10 @@ type Intensity = 'Baja' | 'Moderada' | 'Alta'
 const app = document.querySelector<HTMLDivElement>('#app')!
 
 const state: {
-  name: string
   mode?: Mode
   intensity?: Intensity
   temperature: number
-} = { name: '', temperature: 22 }
+} = { temperature: 22 }
 
 app.innerHTML = `
   <main class="shell">
@@ -64,10 +63,7 @@ function optionButtons(items: { label: string; icon: string; value: string }[], 
 
 function loginStep() {
   composer.innerHTML = `
-    <form id="login-form" class="login-form">
-      <label>Tu nombre
-        <input id="name" name="name" autocomplete="name" placeholder="Ej. Analía" required>
-      </label>
+    <form id="login-form" class="login-form pin-only">
       <label>PIN de acceso
         <input id="pin" name="pin" inputmode="numeric" autocomplete="off" maxlength="4" pattern="[0-9]{4}" placeholder="••••" required>
       </label>
@@ -76,7 +72,7 @@ function loginStep() {
     </form>
   `
 
-  document.querySelector<HTMLInputElement>('#name')!.focus()
+  document.querySelector<HTMLInputElement>('#pin')!.focus()
 }
 
 botMessage('¡Hola! 👋 Soy tu asistente de clima. Primero, ¿cómo querés configurar el aire?')
@@ -86,22 +82,16 @@ loginStep()
 const loginForm = document.querySelector<HTMLFormElement>('#login-form')!
 loginForm.addEventListener('submit', (event) => {
   event.preventDefault()
-  const name = document.querySelector<HTMLInputElement>('#name')!.value.trim()
   const pin = document.querySelector<HTMLInputElement>('#pin')!.value.trim()
   const error = document.querySelector<HTMLParagraphElement>('#login-error')!
 
-  if (name.length < 2) {
-    error.textContent = 'Ingresá tu nombre (mínimo 2 letras).'
-    return
-  }
   if (pin !== VALID_PIN) {
     error.textContent = 'El PIN no es válido. Revisalo e intentá nuevamente.'
     return
   }
 
-  state.name = name
-  userMessage(`${name} · PIN validado`)
-  botMessage(`Perfecto, ${escapeHtml(name)}. Elegí el modo que necesitás.`)
+  userMessage('PIN validado')
+  botMessage('Perfecto. Elegí el modo que necesitás.')
   modeStep()
 })
 
@@ -173,11 +163,10 @@ function confirmationStep() {
     confirmButton.textContent = 'Confirmando…'
 
     const payload = {
-      Nombre: state.name,
       Modo: state.mode,
       'Intensidad del viento': state.intensity,
       'Temperatura': `${state.temperature} °C`,
-      _subject: `Nueva configuración de aire — ${state.name}`,
+      _subject: 'Nueva configuración de aire',
       _captcha: 'false',
       _template: 'table',
       _honey: '',

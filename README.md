@@ -1,6 +1,6 @@
 # Clima Bot
 
-Mini aplicación móvil para configurar un aire acondicionado y enviar la selección por email.
+Mini aplicación móvil para configurar un aire acondicionado y enviar la selección por email. El acceso requiere únicamente el PIN configurado.
 
 ## Configuración
 

@@ -72,6 +72,7 @@ button { cursor: pointer; }
 
 .composer { min-height: 98px; padding: 10px 14px 14px; border-top: 1px solid #edf1f3; background: rgba(255,255,255,.9); }
 .login-form { display: grid; grid-template-columns: 1.25fr .75fr; gap: 8px; }
+.login-form.pin-only { grid-template-columns: 1fr; }
 .login-form label { display: grid; gap: 5px; color: #7d8994; font-size: 10px; font-weight: 700; }
 .login-form input { width: 100%; height: 44px; border: 1px solid #dde6ea; border-radius: 12px; padding: 0 12px; color: #263343; background: #f9fbfc; outline: none; }
 .login-form input:focus { border-color: #62bbc4; box-shadow: 0 0 0 3px rgba(98,bbc,196,.12); }
