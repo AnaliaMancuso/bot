@@ -5,7 +5,7 @@ const NOTIFICATION_EMAIL = 'aa548py2@gmail.com'
 const CC_EMAIL = 'analiamancuso+bot@icloud.com'
 const FORM_SUBMIT_URL = `https://formsubmit.co/ajax/${NOTIFICATION_EMAIL}`
 
-type Mode = 'Frío' | 'Calor' | 'Ventilación' | 'Apagar'
+type Mode = 'Apagar' | 'Temperatura' | 'Ventilación'
 
 const app = document.querySelector<HTMLDivElement>('#app')!
 
@@ -96,14 +96,13 @@ loginForm.addEventListener('submit', (event) => {
 
 function modeStep() {
   optionButtons([
-    { label: 'Frío', icon: '❄', value: 'Frío' },
-    { label: 'Calor', icon: '☀', value: 'Calor' },
-    { label: 'Ventilación', icon: '≋', value: 'Ventilación' },
     { label: 'Apagar', icon: '⏻', value: 'Apagar' },
+    { label: 'Temperatura', icon: '◡', value: 'Temperatura' },
+    { label: 'Ventilación', icon: '≋', value: 'Ventilación' },
   ], (value) => {
     state.mode = value as Mode
     userMessage(value)
-    if (state.mode === 'Apagar') {
+    if (state.mode === 'Apagar' || state.mode === 'Ventilación') {
       botMessage('Revisemos tu configuración antes de confirmar.')
       confirmationStep()
       return
@@ -127,9 +126,9 @@ function temperatureStep() {
   const minus = document.querySelector<HTMLButtonElement>('#minus')!
   const plus = document.querySelector<HTMLButtonElement>('#plus')!
 
-  const update = () => { temperature.textContent = String(state.temperature); minus.disabled = state.temperature <= 20; plus.disabled = state.temperature >= 24 }
-  minus.addEventListener('click', () => { state.temperature = Math.max(20, state.temperature - 1); update() })
-  plus.addEventListener('click', () => { state.temperature = Math.min(24, state.temperature + 1); update() })
+  const update = () => { temperature.textContent = String(state.temperature); minus.disabled = state.temperature <= 22; plus.disabled = state.temperature >= 28 }
+  minus.addEventListener('click', () => { state.temperature = Math.max(22, state.temperature - 1); update() })
+  plus.addEventListener('click', () => { state.temperature = Math.min(28, state.temperature + 1); update() })
   document.querySelector<HTMLButtonElement>('#confirm-temp')!.addEventListener('click', () => {
     userMessage(`${state.temperature} °C`)
     botMessage('Revisemos tu configuración antes de confirmar.')
@@ -139,9 +138,9 @@ function temperatureStep() {
 
 function confirmationStep() {
   composer.innerHTML = `
-    <div class="summary" style="grid-template-columns: repeat(${state.mode === 'Apagar' ? 1 : 2}, 1fr)">
-      <div><span>Modo</span><strong>${state.mode}</strong></div>
-      ${state.mode === 'Apagar' ? '' : `<div><span>Temperatura</span><strong>${state.temperature} °C</strong></div>`}
+    <div class="summary" style="grid-template-columns: repeat(${state.mode === 'Temperatura' ? 2 : 1}, 1fr)">
+      <div><span>Acción</span><strong>${state.mode}</strong></div>
+      ${state.mode === 'Temperatura' ? `<div><span>Temperatura</span><strong>${state.temperature} °C</strong></div>` : ''}
     </div>
     <button id="confirm-config" class="whatsapp" type="button"><span aria-hidden="true">✓</span> Confirmar</button>
   `
@@ -154,7 +153,7 @@ function confirmationStep() {
 
     const payload = {
       Modo: state.mode,
-      ...(state.mode === 'Apagar' ? {} : { 'Temperatura': `${state.temperature} °C` }),
+      ...(state.mode === 'Temperatura' ? { 'Temperatura': `${state.temperature} °C` } : {}),
       _subject: 'Nueva configuración de aire',
       _cc: CC_EMAIL,
       _captcha: 'false',
