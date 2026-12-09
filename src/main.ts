@@ -1,7 +1,8 @@
 import './style.css'
 
 const VALID_PIN = '2241'
-const WHATSAPP_NUMBER = '5491166870711'
+const WHATSAPP_NUMBER = '+5491166870711'
+const WHATSAPP_LINK_NUMBER = WHATSAPP_NUMBER.replace(/\D/g, '')
 
 type Mode = 'Frío' | 'Calor' | 'Ventilación' | 'Dry'
 type Intensity = 'Baja' | 'Moderada' | 'Alta'
@@ -150,7 +151,7 @@ function temperatureStep() {
   plus.addEventListener('click', () => { state.temperature = Math.min(24, state.temperature + 1); update() })
   document.querySelector<HTMLButtonElement>('#confirm-temp')!.addEventListener('click', () => {
     userMessage(`${state.temperature} °C`)
-    botMessage('Revisemos tu configuración antes de enviarla.')
+    botMessage('Revisemos tu configuración antes de confirmar.')
     confirmationStep()
   })
 }
@@ -162,7 +163,7 @@ function confirmationStep() {
       <div><span>Viento</span><strong>${state.intensity}</strong></div>
       <div><span>Temperatura</span><strong>${state.temperature} °C</strong></div>
     </div>
-    <button id="send-whatsapp" class="whatsapp" type="button"><span aria-hidden="true">◉</span> Confirmar y enviar por WhatsApp</button>
+    <button id="send-whatsapp" class="whatsapp" type="button"><span aria-hidden="true">✓</span> Confirmar</button>
   `
 
   document.querySelector<HTMLButtonElement>('#send-whatsapp')!.addEventListener('click', () => {
@@ -175,7 +176,7 @@ function confirmationStep() {
     ].join('\n')
 
     userMessage('Configuración confirmada')
-    botMessage('¡Listo! Se abrió WhatsApp con tu pedido. Solo tenés que presionar enviar.')
-    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer')
+    botMessage('¡Listo! Tu configuración quedó confirmada.')
+    window.open(`https://wa.me/${WHATSAPP_LINK_NUMBER}?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer')
   })
 }

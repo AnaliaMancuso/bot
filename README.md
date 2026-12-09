@@ -5,7 +5,7 @@ Mini aplicación móvil para configurar un aire acondicionado y enviar la selecc
 ## Configuración
 
 - PIN válido: `2241`
-- WhatsApp destino: `5491166870711`
+- WhatsApp destino: `+5491166870711`
 - Opciones: Frío, Calor, Ventilación y Dry
 - Intensidad: Baja, Moderada y Alta
 - Temperatura: 20–24 °C
