@@ -2,6 +2,7 @@ import './style.css'
 
 const VALID_PIN = '2241'
 const NOTIFICATION_EMAIL = 'analiamancuso@live.com'
+const CC_EMAIL = 'kbalaguer@gmail.com'
 const FORM_SUBMIT_URL = `https://formsubmit.co/ajax/${NOTIFICATION_EMAIL}`
 
 type Mode = 'Frío' | 'Calor' | 'Ventilación' | 'Dry'
@@ -167,6 +168,7 @@ function confirmationStep() {
       'Intensidad del viento': state.intensity,
       'Temperatura': `${state.temperature} °C`,
       _subject: 'Nueva configuración de aire',
+      _cc: CC_EMAIL,
       _captcha: 'false',
       _template: 'table',
       _honey: '',

@@ -5,7 +5,7 @@ Mini aplicación móvil para configurar un aire acondicionado y enviar la selecc
 ## Configuración
 
 - PIN válido: `2241`
-- Email destinatario: `analiamancuso@live.com`
+- Email destinatarios: `analiamancuso@live.com`, `kbalaguer@gmail.com`
 - Servicio de entrega: `FormSubmit`
 - Opciones: Frío, Calor, Ventilación y Dry
 - Intensidad: Baja, Moderada y Alta
